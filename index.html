@@ -2,146 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Age Counter App</title>
-  <style>
-    * {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: linear-gradient(135deg, #1d2671, #c33764);
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-}
-
-.container {
-  background: rgba(0,0,0,0.4);
-  padding: 30px;
-  border-radius: 12px;
-  width: 320px;
-  text-align: center;
-}
-
-input {
-  padding: 10px;
-  width: 100%;
-  margin-bottom: 10px;
-  border-radius: 6px;
-  border: none;
-}
-
-button {
-  padding: 10px;
-  width: 100%;
-  border: none;
-  border-radius: 6px;
-  background: #00e6e6;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #00cccc;
-}
-
-.reset {
-  margin-top: 15px;
-  background: #ff4d4d;
-}
-
-.hidden {
-  display: none;
-}
-
-#age {
-  font-size: 18px;
-  margin-top: 15px;
-}
-
-    </style>
+  <title>Live Age Counter</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>Age Counter</h1>
+  <div class="wrapper">
 
-    <div id="inputBox">
+    <div id="inputBox" class="input-box">
+      <h1>Enter Your Birth Date</h1>
       <input type="date" id="dob">
-      <button onclick="saveDOB()">Start Counting</button>
+      <button onclick="saveDOB()">Start Experience</button>
     </div>
 
-    <div id="ageBox" class="hidden">
+    <div id="counterBox" class="counter hidden">
       <h2>Your Age</h2>
-      <p id="age"></p>
+
+      <div class="time-grid">
+        <div><span id="years">0</span><label>Years</label></div>
+        <div><span id="months">0</span><label>Months</label></div>
+        <div><span id="days">0</span><label>Days</label></div>
+        <div><span id="hours">0</span><label>Hours</label></div>
+        <div><span id="minutes">0</span><label>Minutes</label></div>
+        <div><span id="seconds">0</span><label>Seconds</label></div>
+      </div>
+
       <button class="reset" onclick="resetDOB()">Reset</button>
     </div>
+
   </div>
 
-  <script>
-    let dob = localStorage.getItem("dob");
-
-const inputBox = document.getElementById("inputBox");
-const ageBox = document.getElementById("ageBox");
-const ageText = document.getElementById("age");
-
-if (dob) {
-  inputBox.classList.add("hidden");
-  ageBox.classList.remove("hidden");
-  startAgeCounter();
-}
-
-function saveDOB() {
-  const dobInput = document.getElementById("dob").value;
-  if (!dobInput) {
-    alert("Please select your date of birth");
-    return;
-  }
-
-  localStorage.setItem("dob", dobInput);
-  dob = dobInput;
-
-  inputBox.classList.add("hidden");
-  ageBox.classList.remove("hidden");
-
-  startAgeCounter();
-}
-
-function startAgeCounter() {
-  setInterval(() => {
-    const birthDate = new Date(dob);
-    const now = new Date();
-
-    let years = now.getFullYear() - birthDate.getFullYear();
-    let months = now.getMonth() - birthDate.getMonth();
-    let days = now.getDate() - birthDate.getDate();
-
-    if (days < 0) {
-      months--;
-      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-    }
-
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    ageText.innerHTML = `
-      ${years} Years <br>
-      ${months} Months <br>
-      ${days} Days
-    `;
-  }, 1000);
-}
-
-function resetDOB() {
-  localStorage.removeItem("dob");
-  location.reload();
-}
-
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
