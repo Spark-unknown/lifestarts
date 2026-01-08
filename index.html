@@ -3,7 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <title>Live Age Counter</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.wrapper {
+  width: 90%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.input-box h1 {
+  font-size: 4rem;
+  margin-bottom: 30px;
+}
+
+input {
+  padding: 15px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00f5a0, #00d9f5);
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.counter h2 {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.time-grid div span {
+  font-size: 6rem;
+  font-weight: 700;
+  display: block;
+}
+
+.time-grid div label {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.reset {
+  margin-top: 60px;
+  background: transparent;
+  border: 1px solid #555;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+  </style>
 </head>
 <body>
 
@@ -32,6 +117,70 @@
 
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    let dob = localStorage.getItem("dob");
+
+const inputBox = document.getElementById("inputBox");
+const counterBox = document.getElementById("counterBox");
+
+if (dob) {
+  inputBox.classList.add("hidden");
+  counterBox.classList.remove("hidden");
+  startCounter();
+}
+
+function saveDOB() {
+  const date = document.getElementById("dob").value;
+  if (!date) return alert("Select your DOB");
+
+  localStorage.setItem("dob", date);
+  dob = date;
+
+  inputBox.classList.add("hidden");
+  counterBox.classList.remove("hidden");
+
+  startCounter();
+}
+
+function startCounter() {
+  setInterval(() => {
+    const birth = new Date(dob);
+    const now = new Date();
+
+    let diff = now - birth;
+
+    const seconds = Math.floor(diff / 1000) % 60;
+    const minutes = Math.floor(diff / (1000 * 60)) % 60;
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+
+    let years = now.getFullYear() - birth.getFullYear();
+    let months = now.getMonth() - birth.getMonth();
+    let days = now.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months--;
+      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    document.getElementById("years").innerText = years;
+    document.getElementById("months").innerText = months;
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+  }, 1000);
+}
+
+function resetDOB() {
+  localStorage.removeItem("dob");
+  location.reload();
+}
+
+  </script>
 </body>
 </html>
